@@ -1,0 +1,107 @@
+# Ralph Orchestrator — Bot Configuration (Human-in-the-Loop)
+# Enables human interaction during a ralph run via messaging platforms.
+# Agents can ask questions and block until answered;
+# you can also send proactive guidance at any time mid-loop.
+#
+# ──────────────────────────────────────────────
+# SETUP (pick one provider below and configure it)
+# ──────────────────────────────────────────────
+#
+# TELEGRAM (✅ supported now)
+#   1. ralph bot onboard --telegram    # guided setup — gets token + chat ID
+#   2. ralph bot status                # verify config
+#   3. ralph bot test                  # send a test message
+#   4. ralph run -c ralph.bot.yml      # run with bot enabled
+#
+# SLACK   (🔜 coming soon — backend in development)
+# DISCORD (🔜 coming soon — backend in development)
+#
+# ──────────────────────────────────────────────
+# ENV VARS (recommended — keep secrets out of this file)
+# ──────────────────────────────────────────────
+#   export TELEGRAM_BOT_TOKEN="your-token-here"
+#   export TELEGRAM_CHAT_ID="your-chat-id-here"
+#
+#   export SLACK_BOT_TOKEN="xoxb-..."        # when Slack support lands
+#   export SLACK_CHANNEL_ID="C0XXXXXXX"
+#
+#   export DISCORD_BOT_TOKEN="your-token"    # when Discord support lands
+#   export DISCORD_CHANNEL_ID="your-id"
+
+agent: claude                  # claude | gemini | qwen | kimi | codex | auto
+prompt_file: PROMPT.md
+max_iterations: 100
+max_runtime: 14400             # 4 hours
+max_cost: 10.0                 # USD hard stop
+verbose: false
+
+# ──────────────────────────────────────────────
+# BOT PROVIDER — uncomment the one you want
+# ──────────────────────────────────────────────
+
+RObot:
+  enabled: true
+
+  # ✅ TELEGRAM (active now)
+  telegram:
+    bot_token: "${TELEGRAM_BOT_TOKEN}"     # or RALPH_TELEGRAM_BOT_TOKEN env var
+    chat_id: "${TELEGRAM_CHAT_ID}"
+    block_on_question: true               # agent pauses until you reply
+    # Available Telegram commands:
+    #   /status   — check current loop status
+    #   /tasks    — list active tasks
+    #   /restart  — restart the loop
+    #   /stop     — clean shutdown
+
+  # 🔜 SLACK (coming soon)
+  # slack:
+  #   bot_token: "${SLACK_BOT_TOKEN}"
+  #   channel_id: "${SLACK_CHANNEL_ID}"
+  #   block_on_question: true
+
+  # 🔜 DISCORD (coming soon)
+  # discord:
+  #   bot_token: "${DISCORD_BOT_TOKEN}"
+  #   channel_id: "${DISCORD_CHANNEL_ID}"
+  #   block_on_question: true
+
+# ──────────────────────────────────────────────
+# AI AGENT ADAPTERS — uncomment the one you want
+# ──────────────────────────────────────────────
+# Also set `agent:` at the top to match your choice.
+
+adapters:
+
+  # ✅ CLAUDE (default — recommended for Python projects)
+  claude:
+    enabled: true
+    timeout: 300
+    # Requires: export ANTHROPIC_API_KEY="sk-ant-..."
+
+  # ✅ GEMINI
+  # agent: gemini
+  # gemini:
+  #   enabled: true
+  #   timeout: 300
+  #   # Requires: npm install -g @google/gemini-cli + Google auth
+
+  # ✅ QWEN CODE
+  # agent: qwen
+  # qwen:
+  #   enabled: true
+  #   timeout: 300
+  #   # Requires: export DASHSCOPE_API_KEY="sk-..."
+
+  # ✅ KIMI CODE
+  # agent: kimi
+  # kimi:
+  #   enabled: true
+  #   timeout: 300
+  #   # Requires: export MOONSHOT_API_KEY="..."
+
+  # ✅ CODEX
+  # agent: codex
+  # codex:
+  #   enabled: true
+  #   timeout: 300
+  #   # Requires: export OPENAI_API_KEY="sk-..."

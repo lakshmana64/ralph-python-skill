@@ -1,0 +1,13 @@
+{
+  "skills": [
+    {
+      "name": "ralph-python",
+      "version": "1.0.0",
+      "description": "Automate Python development tasks using Ralph Orchestrator — includes PROMPT.md templates for FastAPI, pytest, TDD, CLI tools, ETL pipelines, and more.",
+      "path": "ralph-python",
+      "author": "lakshmana64",
+      "tags": ["python", "ralph", "orchestrator", "pytest", "fastapi", "tdd", "automation"],
+      "agents": ["claude-code", "gemini", "kimi", "qwen", "codex", "cursor"]
+    }
+  ]
+}
